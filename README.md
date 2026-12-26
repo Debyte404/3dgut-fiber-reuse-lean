@@ -5,8 +5,9 @@ Companion Lean 4 proofs for FiberVault, the exact forward fiber-reuse change for
 ## Files
 
 - `FiberReuse.lean`: fiber equivalence and multiplicity blend lemmas.
-- `FiberReuseCheck.lean`: same definitions plus `#print axioms` checks.
-- `lakefile.toml` / `lean-toolchain`: Lean 4 + Mathlib `v4.37.0-rc2` project files.
+- `FiberReuseCheck.lean`: imports `FiberReuse` and asserts the exact transitive axiom set of every published theorem (fails on `sorryAx` or any unexpected axiom).
+- `lakefile.toml` / `lean-toolchain`: Lean 4 + Mathlib `v4.37.0-rc2` project files; default targets are `FiberReuse` and `FiberReuseCheck`.
+- `.github/workflows/ci.yml`: fresh-clone CI build plus both warning-clean Lean checks.
 
 ## Paper relation
 
@@ -16,8 +17,9 @@ The fiber/multiplicity framing is inspired by Teerth Sharma, *"π₀ Does Not Li
 
 ```sh
 lake exe cache get
+lake build
 lake env lean -DwarningAsError=true FiberReuse.lean
-lake env lean FiberReuseCheck.lean
+lake env lean -DwarningAsError=true FiberReuseCheck.lean
 ```
 
 ## Results
@@ -28,7 +30,7 @@ lake env lean FiberReuseCheck.lean
 - `blendUntil_eq_repeatBlend`: threshold early stop equals a sequential prefix of copies.
 - `interleaved_merge_changes_output`: counterexample showing non-contiguous equal-depth copies around another particle cannot be merged.
 
-Axioms for the remaining theorems are at most `propext`, `Classical.choice`, `Quot.sound`. No `sorry`/`admit`. Scope: exact real arithmetic only.
+`FiberReuseCheck.lean` asserts these exact axiom sets: `sameFiber_equivalence` none; `sameFiber_of_apply_eq` `propext`; the remaining five theorems `propext`, `Classical.choice`, `Quot.sound`. No `sorry`/`admit`. Scope: exact real arithmetic only.
 
 ## License
 
